@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
+<title>Game Maker</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+  <script type="module" crossorigin src="./assets/index-BAZIXU52.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Cyh0a8XC.css">
+</head>
+<body>
+<header>
+  <h1>Game Maker <small>for the cyberdeck</small></h1>
+  <div class="tools">
+    <button id="new-pack">New pack</button>
+    <label class="button" title="A pack zipped up: pack.json at the top or in one folder">Open .zip<input id="pick-zip" type="file" accept=".zip,application/zip" hidden></label>
+    <label class="button" title="A folder with a pack.json in it">Open folder<input id="pick-folder" type="file" webkitdirectory hidden></label>
+  </div>
+</header>
+
+<form id="new-form" class="panel" hidden>
+  <h2>New pack</h2>
+  <label>Game title <input id="new-name" maxlength="40" autocomplete="off" placeholder="My game"></label>
+  <label>Id (its folder on the deck) <input id="new-id" maxlength="32" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="my-game"></label>
+  <fieldset>
+    <legend>Start from</legend>
+    <label><input type="radio" name="starter" value="blank" checked> Blank: one meadow and the hero</label>
+    <label><input type="radio" name="starter" value="demo"> The demo: the village, the house, the shade and the sledge chase</label>
+  </fieldset>
+  <p id="new-error" class="error" role="alert"></p>
+  <div class="row"><button type="submit">Make it</button><button type="button" id="new-cancel">Cancel</button></div>
+</form>
+
+<main>
+  <section id="library" aria-label="Your packs">
+    <h2>Your packs</h2>
+    <p id="empty" hidden>No packs yet. Make one with <b>New pack</b>, or open a pack's .zip.</p>
+    <div id="pack-list"></div>
+    <p class="note">Packs are kept in this browser. Export a .zip to back one up or to copy it to the deck.</p>
+  </section>
+
+  <section id="pack" hidden aria-label="The pack">
+    <h2 id="pack-title"></h2>
+    <p id="pack-id" class="dim"></p>
+    <p id="verdict" role="status"></p>
+    <div class="row">
+      <button id="play" class="primary">▶ Play</button>
+      <button id="export">Export .zip</button>
+      <button id="duplicate">Duplicate</button>
+      <button id="delete" class="danger">Delete</button>
+    </div>
+    <h3>Files</h3>
+    <ul id="files"></ul>
+    <p class="note">Editors for rooms, tiles and sprites, events, dialogue, fights, slopes and sounds come next.</p>
+  </section>
+</main>
+
+<div id="toast" role="status" hidden></div>
+</body>
+</html>
